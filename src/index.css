@@ -1,0 +1,193 @@
+:root {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* App Container */
+.app-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+.app-container.idle {
+  background-color: #1a1a1a;
+}
+.app-container.success {
+  background-color: #1e3a1e; /* dark green tint */
+}
+.app-container.error {
+  background-color: #3a1e1e; /* dark red tint */
+}
+
+/* Fullscreen Button */
+.fullscreen-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+  z-index: 10;
+}
+.fullscreen-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* Start Screen */
+.start-screen {
+  text-align: center;
+}
+.start-screen h1 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(45deg, #4ade80, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.start-btn {
+  font-size: 2rem;
+  padding: 1rem 3rem;
+  border-radius: 100px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+}
+.start-screen p {
+  margin-top: 1.5rem;
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+/* Game Screen */
+.game-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter-display {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.uppercase {
+  font-size: 35vw; /* Very large */
+  font-weight: 900;
+  line-height: 0.8;
+  color: #ffffff;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.lowercase {
+  font-size: 20vw;
+  font-weight: 700;
+  line-height: 0.8;
+  color: #aaaaaa;
+}
+
+.instruction {
+  font-size: 4vw;
+  font-weight: 500;
+  color: #dddddd;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 1rem 3rem;
+  border-radius: 50px;
+  letter-spacing: 2px;
+}
+.instruction strong {
+  color: #4ade80;
+  font-size: 1.1em;
+}
+
+/* Indicators (Cross / Check) */
+.indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 25vw;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes popIn {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1200px) {
+  .uppercase {
+    font-size: 400px;
+  }
+  .lowercase {
+    font-size: 220px;
+  }
+  .instruction {
+    font-size: 48px;
+  }
+  .indicator {
+    font-size: 300px;
+  }
+}
